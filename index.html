@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CV Gwenn Jullien</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'League Spartan', sans-serif;
+      background-color: #f1f1cd;
+    }
+
+    .cv-top {
+      background: url("CV_projet.jpg") no-repeat center top;
+      background-size: cover;
+      height: 150vh;
+      position: relative;
+    }
+
+    .btn-toggle {
+      position: absolute;
+      bottom: 5px;
+      left: 70%;
+      transform: translateX(-50%);
+      padding: 12px 20px;
+      font-size: 20px;
+      background: #fafafa;
+      color: #355a52;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      z-index: 2;
+font-family: 'League Spartan', sans-serif;
+    }
+
+    .btn-toggle:hover {
+      background: #355a52;
+      color: #fff;
+    }
+
+    .cv-extra {
+      max-height: 0;
+      overflow: hidden;
+      background: white;
+      padding: 0;
+      transition: max-height 0.6s ease, padding 0.6s ease;
+      text-align: center;
+      position: relative;
+    }
+
+    .cv-extra.open {
+      max-height: 4000px;
+      padding: 20px 0;
+    }
+
+    .cv-extra img {
+      display: block;
+      max-width: 40%;
+      height: auto;
+      margin-left: 970px;
+      margin-top: 20px;
+    }
+
+    .btn-sub-toggle, .btn-sub-toggle2, .btn-sub-toggle3 {
+      position: relative;
+      margin-left: 750px;
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 18px;
+      background: #fafafa;
+      color: #355a52;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: 'League Spartan', sans-serif;
+    }
+
+    .btn-sub-toggle:hover, .btn-sub-toggle2:hover, .btn-sub-toggle3:hover {
+      background: #355a52;
+      color: #fff;
+    }
+
+    .cv-extra h2 {
+      margin-top: 0;
+      color: #355a52;
+    }
+
+    .cv-extra-more {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s ease, padding 0.6s ease;
+      padding: 0 20px;
+      transform: translateY(-100px) translateX(-15px);
+    }
+
+    .cv-extra-more.open {
+      max-height: 3000px;
+      padding: 20px;
+    }
+
+    /* Nouvelle classe pour la 3ème image : pas de transform */
+    .cv-extra-more3 {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s ease, padding 0.6s ease;
+      padding: 0 20px;
+      transform: translateX(-15px);
+
+    }
+
+    .cv-extra-more3.open {
+      max-height: 3000px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cv-top">
+    <button class="btn-toggle" id="btnMain">▼ Voir la suite</button>
+  </div>
+
+  <div class="cv-extra" id="extra">
+    <img src="CV_projet_side.jpg" alt="CV secondaire">
+
+    <button class="btn-sub-toggle" id="btnMore">▼ Voir plus de CV</button>
+
+    <div class="cv-extra-more" id="extraMore">
+      <img src="CV_projet_side_p2.jpg" alt="CV secondaire 2">
+
+      <button class="btn-sub-toggle2" id="btnMore2">▼ Voir plus de CV</button>
+
+      <div class="cv-extra-more3" id="extraMore2">
+        <img src="CV_projet_side_p3.jpg" alt="CV secondaire 3">
+        <button class="btn-sub-toggle3" id="btnMore3">▲ Réduire le CV</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const btnMain = document.getElementById("btnMain");
+  const extra = document.getElementById("extra");
+  const btnMore = document.getElementById("btnMore");
+  const extraMore = document.getElementById("extraMore");
+  const btnMore2 = document.getElementById("btnMore2");
+  const extraMore2 = document.getElementById("extraMore2");
+  const btnMore3 = document.getElementById("btnMore3");
+
+  // Bouton initial : affiche la première section et disparaît
+  btnMain.addEventListener("click", () => {
+    extra.classList.add("open");
+    btnMain.style.display = "none";
+  });
+
+  // Bouton sous la première image
+  btnMore.addEventListener("click", () => {
+    extraMore.classList.add("open");
+    btnMore.style.display = "none"; // bouton disparaît après clic
+  });
+
+  // Bouton sous la deuxième image
+  btnMore2.addEventListener("click", () => {
+    extraMore2.classList.add("open");
+    btnMore2.style.display = "none"; // bouton disparaît après clic
+  });
+
+  // Bouton "Réduire le CV" sous la 3ème image
+  btnMore3.addEventListener("click", () => {
+    // Réinitialise tout
+    extra.classList.remove("open");
+    extraMore.classList.remove("open");
+    extraMore2.classList.remove("open");
+
+    // Remet les boutons à leur état initial
+    btnMain.style.display = "block";
+    btnMore.style.display = "inline-block";
+    btnMore2.style.display = "inline-block";
+    btnMore3.style.display = "inline-block"; // pour éviter qu'il disparaisse si jamais
+
+    // Optionnel : remonter en haut de la page
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
